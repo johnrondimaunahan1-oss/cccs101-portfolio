@@ -1,0 +1,330 @@
+/* ==========================================================================
+   WUTHERING WAVES // RESONANCE E-PORTFOLIO  -  the ONLY stylesheet
+   ========================================================================== */
+
+/* 0. DESIGN TOKENS: every colour/size is defined here ONCE.
+      The cyan hex appears only on the --accent-primary line. */
+:root {
+  --bg-primary: #0B0E14;      /* deep obsidian page background */
+  --bg-surface: #121821;      /* HUD card panels */
+  --bg-raised: #182130;       /* slightly lighter panel for tabs/tables */
+  --text-primary: #E6EDF3;    /* off-white text */
+  --text-muted: #8B9BB4;      /* slate metadata text */
+  --accent-primary: #38F2E6;  /* glowing cyan resonance colour */
+  --accent-gold: #F2C94C;     /* gold energy accent */
+  --border-subtle: #2A3547;
+  --radius: 6px;
+  --max-width: 1240px;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* 1. RESET AND BASE */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at top, var(--bg-surface), var(--bg-primary) 60%) var(--bg-primary);
+  color: var(--text-primary); font-family: var(--font-body); line-height: 1.6;
+}
+img { display: block; max-width: 100%; height: auto; }   /* responsive images */
+a { color: var(--accent-primary); }
+a:hover { color: var(--text-primary); }
+h1, h2, h3, h4 { line-height: 1.2; letter-spacing: .03em; }
+h2 { font-size: 1.4rem; text-transform: uppercase; margin: 0 0 16px; }
+h2::before { content: "// "; color: var(--accent-primary); }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+h4 { font-size: .85rem; margin: 14px 0 4px; color: var(--accent-gold); text-transform: uppercase; letter-spacing: .08em; }
+p { margin: 0 0 12px; }
+
+/* 2. ACCESSIBILITY: skip link + focus ring */
+.skip-link {
+  position: absolute; top: -120px; right: 16px; z-index: 2000;
+  padding: 8px 14px; background: var(--accent-primary); color: var(--bg-primary);
+  font-weight: 700; text-decoration: none; border-radius: var(--radius);
+}
+.skip-link:focus { top: 12px; }   /* hidden until keyboard focus */
+a:focus-visible, button:focus-visible, pre:focus-visible, .table-scroll:focus-visible {
+  outline: 3px solid var(--accent-gold); outline-offset: 3px;
+}
+
+/* 3. HEADER + NAVIGATION */
+.site-header { border-bottom: 1px solid var(--border-subtle); background: var(--bg-primary); }
+.header-inner {
+  max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); padding: 12px 0; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-title { font-weight: 700; letter-spacing: .1em; }
+.brand-sub { font-size: .7rem; color: var(--text-muted); letter-spacing: .06em; }
+.main-nav ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.main-nav a {
+  position: relative; display: block; padding: 28px 18px; text-decoration: none;
+  color: var(--text-muted); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+.main-nav a:hover { color: var(--text-primary); }
+.main-nav a.active { color: var(--accent-primary); background: linear-gradient(to top, var(--bg-raised), transparent); }
+.main-nav a.active::after {      /* glowing cyan bar under the active tab */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--accent-primary); box-shadow: 0 0 14px var(--accent-primary);
+}
+.terminal-id { margin: 0; text-align: right; font-size: .7rem; color: var(--text-muted); letter-spacing: .1em; }
+.terminal-id strong { display: block; font-size: 1.05rem; color: var(--text-primary); }
+
+/* 4. MAIN + FOOTER */
+main { flex: 1; width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 32px 24px 48px; }
+.site-footer {
+  width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 20px 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: .85rem;
+}
+.site-footer p { margin: 0; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.site-footer a { color: var(--text-muted); }
+.site-footer a:hover { color: var(--text-primary); }
+
+/* 5. HUD PANELS: bracketed corners are 8 small gradient lines (2 per corner).
+      Change --hud to recolour the brackets (cards turn cyan on hover). */
+.hud {
+  --hud: var(--text-muted);
+  position: relative; padding: 24px; min-width: 0;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+}
+.hud::before, .btn::before {
+  content: ""; position: absolute; inset: -4px; pointer-events: none;
+  background:
+    linear-gradient(var(--hud), var(--hud)) left top / 20px 2px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left top / 2px 20px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right top / 20px 2px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right top / 2px 20px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left bottom / 20px 2px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left bottom / 2px 20px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right bottom / 20px 2px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right bottom / 2px 20px no-repeat;
+}
+.card { transition: transform .2s ease; }
+.card:hover, .card:focus-within { --hud: var(--accent-primary); transform: translateY(-3px); }
+
+/* 6. BUTTONS */
+.btn {
+  --hud: transparent;
+  position: relative; display: inline-block; padding: 12px 18px; text-align: center;
+  font: inherit; font-size: .85rem; letter-spacing: .08em; text-decoration: none; cursor: pointer;
+  color: var(--text-primary); background: var(--bg-primary);
+  border: 1px solid var(--text-muted); border-radius: var(--radius); transition: transform .2s ease;
+}
+.btn:hover { color: var(--text-primary); transform: translateY(-2px); --hud: var(--accent-primary); }
+.btn--primary { --hud: var(--accent-primary); background: var(--accent-primary); border-color: var(--accent-primary); color: var(--bg-primary); font-weight: 700; }
+.btn--primary:hover { color: var(--bg-primary); }
+.btn--small { padding: 6px 12px; font-size: .8rem; }
+
+/* 7. HOME PAGE */
+.home-grid {
+  display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-areas: "hero status" "cards .";
+}
+.hero {
+  grid-area: hero; display: flex; flex-direction: column; justify-content: center; min-height: 320px; padding: 40px;
+  background:
+    linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-surface) 60%, transparent 92%),
+    url("../assets/images/hero-rift.jpg") right center / auto 100% no-repeat var(--bg-surface);
+}
+.hero > * { max-width: min(56ch, 60%); }   /* keep text inside the solid part of the gradient */
+.eyebrow { margin: 0; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 6px 0; }
+.hero-course { color: var(--text-muted); }
+.hero-course span { color: var(--accent-primary); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 4px; }
+.hero-meta { margin: 0; font-family: var(--font-mono); font-size: .7rem; color: var(--text-muted); letter-spacing: .06em; overflow-wrap: anywhere; }
+.status-panel { grid-area: status; align-self: start; }
+.status-panel h2 { font-size: .9rem; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.status-panel h2::before { content: none; }
+.status-list { margin: 0; }
+.status-list dt { position: relative; padding-left: 14px; font-size: .7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+.status-list dt::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-primary); }
+.status-list dd { margin: 0 0 10px 14px; font-size: .85rem; }
+.status-blank { min-height: 1.4em; border-bottom: 1px solid var(--text-muted); }
+.card-grid { grid-area: cards; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-grid h2::before { content: none; }
+.card-grid h2 { font-size: 1.1rem; margin: 0; }
+.num { color: var(--accent-primary); }
+.card-sub { margin: 0 0 12px; font-size: .75rem; color: var(--text-muted); letter-spacing: .06em; text-transform: uppercase; }
+.card-tags { font-size: .75rem; color: var(--text-muted); }
+
+/* 8. INNER PAGES: title block + content/aside layout */
+.page-intro h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 4px 0 8px; }
+.content-layout { display: flex; align-items: flex-start; gap: 28px; }
+.content-main { flex: 1; min-width: 0; }
+.side-panel { flex: 0 0 300px; }
+.side-panel h2 { font-size: 1rem; }
+.side-panel ul, .side-panel ol { padding-left: 20px; margin: 0; }
+.side-panel li { margin-bottom: 8px; }
+section { margin-bottom: 40px; }
+
+/* 9. ARTIFACT CARDS, FIGURES, CODE */
+.artifact-grid { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artifact-meta { font-family: var(--font-mono); font-size: .8rem; color: var(--accent-gold); }
+figure { margin: 16px 0; }
+figcaption { margin-top: 6px; font-size: .85rem; color: var(--text-muted); }
+pre { margin: 12px 0; padding: 14px; overflow-x: auto; background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+code { font-family: var(--font-mono); font-size: .85rem; color: var(--text-primary); }
+
+/* 10. TABLE (scrolls inside its own region so the page never scrolls sideways) */
+.table-scroll { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+table { width: 100%; min-width: 460px; border-collapse: collapse; }
+caption { padding: 10px 12px; text-align: left; color: var(--text-muted); font-size: .85rem; }
+th, td { padding: 10px 12px; text-align: left; vertical-align: top; border: 1px solid var(--border-subtle); }
+thead th { background: var(--bg-primary); color: var(--accent-primary); }
+tbody th { background: var(--bg-raised); }
+
+/* 11. REFLECTIONS */
+.reflection { padding-left: 18px; border-left: 3px solid var(--accent-primary); margin-bottom: 20px; }
+
+/* 12. ABOUT (Flexbox profile) + CONTACT (form) */
+.profile { display: flex; align-items: flex-start; gap: 28px; }
+.profile img { flex: 0 0 auto; width: 200px; border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.profile-text { flex: 1; min-width: 0; }
+dl.facts dt { margin-top: 12px; font-size: .75rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: .08em; }
+dl.facts dd { margin: 0; }
+.skills { display: grid; gap: 8px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 20px; }
+.form-row { margin-bottom: 18px; }
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+input, textarea {
+  display: block; width: 100%; padding: 12px; font: inherit; color: var(--text-primary);
+  background: var(--bg-primary); border: 1px solid var(--text-muted); border-radius: var(--radius);
+}
+input:focus, textarea:focus { outline: 3px solid var(--accent-gold); outline-offset: 2px; border-color: var(--accent-gold); }
+textarea { min-height: 140px; resize: vertical; }
+
+/* 12b. PAGE BACKGROUNDS: each page's <body> has its own class (page-home, page-about...).
+   A dark layer (body::after) sits on top of the art so it never fights the text. */
+body.page-home { background: url("../assets/images/bg-home.jpg") center / cover fixed var(--bg-primary); }
+body.page-about { background: url("../assets/images/bg-about.jpg") center / cover fixed var(--bg-primary); }
+body.page-projects { background: url("../assets/images/bg-projects.jpg") center / cover fixed var(--bg-primary); }
+body.page-domains { background: url("../assets/images/bg-domains.jpg") center / cover fixed var(--bg-primary); }
+body.page-reflections { background: url("../assets/images/bg-reflections.jpg") center / cover fixed var(--bg-primary); }
+body.page-contact { background: url("../assets/images/bg-contact.jpg") center / cover fixed var(--bg-primary); }
+body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--bg-primary); opacity: .5; }
+/* Solid "backplates" keep body text at 4.5:1+ contrast whatever the artwork looks like. */
+.page-intro, .content-main { padding: 24px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.page-intro { margin-bottom: 24px; }
+.content-main .card { background: var(--bg-raised); }
+.site-footer { background: var(--bg-primary); }
+.credit { flex-basis: 100%; font-size: .75rem; }
+
+/* 13. ANIMATIONS
+   (a) OPENING ART CLASH: plays on index.html once per session.
+   The key art is cut into a LEFT half (red Resonator side) and a RIGHT half (blue side).
+   Timeline:  0.1s title fades in     0.3s both halves dash in from opposite edges
+              1.1s IMPACT where they meet (flash, X-slash, shockwave ring, sparks)
+              1.6s glowing seam slash   1.9s the halves fly apart and reveal the homepage */
+#opening-clash { position: fixed; inset: 0; z-index: 1000; display: none; pointer-events: none; overflow: hidden; }
+#opening-clash.is-playing { display: block; pointer-events: auto; }
+.clash-back { position: absolute; inset: 0; background: var(--bg-primary); animation: fade-out .25s 1.9s forwards; }
+.clash-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clash-art--left  { clip-path: inset(0 50% 0 0); animation: art-in-left .8s .3s cubic-bezier(.2, .8, .2, 1) backwards, art-exit-left .7s 1.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+.clash-art--right { clip-path: inset(0 0 0 50%); animation: art-in-right .8s .3s cubic-bezier(.2, .8, .2, 1) backwards, art-exit-right .7s 1.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+.clash-title { position: absolute; top: 14%; left: 0; right: 0; z-index: 2; margin: 0; text-align: center; font-family: var(--font-mono); letter-spacing: .3em; font-size: clamp(.7rem, 2.6vw, 1rem); color: var(--text-muted); opacity: 0; animation: title-in .3s forwards, fade-out .2s .5s forwards; }
+.clash-title strong { display: block; margin-top: 6px; font-size: 1.6em; color: var(--text-primary); }
+.clash-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 43%, var(--text-primary), transparent 55%); animation: flash .5s 1.1s ease-out forwards; }
+.clash-x { position: absolute; top: 43%; left: 50%; width: 70vmin; height: 4px; margin: -2px 0 0 -35vmin; transform: scaleX(0); background: var(--accent-gold); box-shadow: 0 0 16px var(--accent-gold); animation: x-slash .45s 1.1s ease-out forwards; }
+.clash-x--a { --tilt: 35deg; }
+.clash-x--b { --tilt: -35deg; background: var(--accent-primary); box-shadow: 0 0 16px var(--accent-primary); }
+.clash-ring { position: absolute; top: 43%; left: 50%; width: 0; height: 0; transform: translate(-50%, -50%); opacity: 0; border: 2px solid var(--accent-primary); border-radius: 50%; box-shadow: 0 0 0 2px var(--accent-gold); animation: ring .9s 1.1s ease-out forwards; }
+.clash-spark { position: absolute; top: 43%; left: 50%; width: 3px; height: 20px; opacity: 0; background: var(--accent-gold); animation: spark .6s 1.1s ease-out forwards; }
+.clash-spark:nth-of-type(1) { --angle: 0deg; } .clash-spark:nth-of-type(2) { --angle: 36deg; }
+.clash-spark:nth-of-type(3) { --angle: 72deg; } .clash-spark:nth-of-type(4) { --angle: 108deg; }
+.clash-spark:nth-of-type(5) { --angle: 144deg; } .clash-spark:nth-of-type(6) { --angle: 180deg; }
+.clash-spark:nth-of-type(7) { --angle: 216deg; } .clash-spark:nth-of-type(8) { --angle: 252deg; }
+.clash-spark:nth-of-type(9) { --angle: 288deg; } .clash-spark:nth-of-type(10) { --angle: 324deg; }
+.clash-slash { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1px; transform: scaleY(0); background: var(--accent-primary); box-shadow: 0 0 20px var(--accent-primary); animation: slash .35s 1.6s ease-out forwards, fade-out .2s 2.2s forwards; }
+.clash-skip { position: absolute; right: 20px; bottom: 20px; z-index: 3; }
+@keyframes title-in { to { opacity: 1; } }
+@keyframes art-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes art-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes art-exit-left { to { transform: translateX(-101%); } }
+@keyframes art-exit-right { to { transform: translateX(101%); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes x-slash { 0% { opacity: 1; transform: rotate(var(--tilt)) scaleX(0); } 60% { opacity: 1; transform: rotate(var(--tilt)) scaleX(1); } 100% { opacity: 0; transform: rotate(var(--tilt)) scaleX(1); } }
+@keyframes ring { 0% { opacity: 1; width: 0; height: 0; } 100% { opacity: 0; width: 160vmax; height: 160vmax; } }
+@keyframes spark { 0% { opacity: 1; transform: rotate(var(--angle)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--angle)) translateY(-170px); } }
+@keyframes slash { to { transform: scaleY(1); } }
+
+/* (b) TACET RIFT WIPE between pages (easy version: "a rift opens, the new page loads inside it").
+   Two pseudo-elements of <html> do the work, so they exist before any JS runs:
+     html::after  = the diagonal cyan/gold energy blade that sweeps across the screen
+     html::before = the "SYNCING // ABOUT" label (text comes from data-dest, set by JS)
+   - .is-leaving  (JS adds on click): blade slides IN, label appears, page scales down + fades.
+   - .is-entering (JS adds on the new page): blade slides OUT, label fades, <main> slides in. */
+html::after {
+  content: ""; position: fixed; top: 0; bottom: 0; left: -15%; width: 130%; z-index: 900; pointer-events: none;
+  transform: translateX(-120%) skewX(-18deg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--bg-raised) 22px 24px),   /* wave-frequency lines */
+    linear-gradient(90deg, var(--accent-gold) 0, var(--accent-primary) 3%, var(--bg-primary) 8% 92%, var(--accent-primary) 97%, var(--accent-gold) 100%);
+  background-size: 48px 100%, 100% 100%;
+}
+html::before {
+  content: "SYNCING // " attr(data-dest); position: fixed; top: 50%; left: 0; right: 0; z-index: 901; pointer-events: none;
+  text-align: center; padding: 0 16px; font-family: var(--font-mono); font-size: clamp(.9rem, 3.5vw, 1.4rem); letter-spacing: .25em;
+  color: var(--accent-primary); text-shadow: 0 0 12px var(--accent-primary); opacity: 0;
+}
+html.is-leaving::after { transform: translateX(0) skewX(-18deg); transition: transform .55s cubic-bezier(.7, 0, .3, 1); }
+html.is-leaving::before { opacity: 1; transition: opacity .25s .3s; }
+html.is-leaving main { opacity: 0; transform: scale(.96); transition: transform .45s ease, opacity .45s ease; }
+html.is-entering::after { animation: wipe-out .7s cubic-bezier(.7, 0, .3, 1) forwards, wave-pulse .7s linear; }
+html.is-entering::before { animation: label-out .5s forwards; }
+html.is-entering main { animation: main-in .7s .15s ease-out both; }
+@keyframes wipe-out { from { transform: translateX(0) skewX(-18deg); } to { transform: translateX(120%) skewX(-18deg); } }
+@keyframes wave-pulse { to { background-position: 96px 0, 0 0; } }
+@keyframes label-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes main-in { from { opacity: 0; transform: translateX(28px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* (c) AMBIENT RESONANCE PARTICLES: faint cyan/gold dots drifting behind every page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .18;
+  background:
+    radial-gradient(var(--accent-primary) 1px, transparent 1.6px) 0 0 / 90px 90px,
+    radial-gradient(var(--accent-gold) 1px, transparent 1.6px) 45px 45px / 130px 130px;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift { to { background-position: 90px -180px, 175px -215px; } }
+
+/* 14. RESPONSIVE */
+@media (max-width: 1000px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "status" "cards"; }
+  .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+}
+@media (max-width: 900px) {
+  body[class*="page-"] { background-attachment: scroll; }
+  .header-inner { grid-template-columns: 1fr auto; gap: 0 16px; }
+  .main-nav { grid-column: 1 / -1; order: 3; }
+  .main-nav ul { justify-content: flex-start; }
+  .main-nav a { padding: 12px 14px; }
+  .content-layout { flex-direction: column; align-items: stretch; }   /* stretch lets wide tables scroll inside their own box */
+  .side-panel { flex-basis: auto; width: 100%; }
+  .artifact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .header-inner { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+  .terminal-id { text-align: left; padding-bottom: 10px; order: 4; }
+  main { padding: 24px 16px 40px; }
+  .site-footer { padding: 20px 16px; }
+  .hero { padding: 24px 18px; background: var(--bg-surface); }
+  .hero > * { max-width: 100%; }
+  .btn { display: block; width: 100%; overflow-wrap: anywhere; }
+  .hero-actions { flex-direction: column; margin: 20px 4px; }
+  .profile { flex-direction: column; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .hud { padding: 18px; }
+}
+
+/* 15. REDUCED MOTION: no intro, no wipe, no hover movement */
+@media (prefers-reduced-motion: reduce) {
+  #opening-clash { display: none !important; }
+  html::after, html::before, body::before { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card:hover, .card:focus-within, .btn:hover { transform: none; }
+}
