@@ -39,50 +39,115 @@
     <header class="page-intro">
       <p class="eyebrow">ARCHIVE // 02</p>
       <h1>Projects</h1>
-      <p>[Placeholder: one sentence about how you chose these artifacts.]</p>
+      <p>My best works yet as BSCS begginer coder
     </header>
     <div class="content-main">
         <section id="computational-thinking" aria-labelledby="computational-thinking-title">
           <h2 id="computational-thinking-title">Computational Thinking</h2>
           <div class="artifact-grid">
           <article class="card hud">
-            <h3>[Artifact 1: Flowchart title]</h3>
-            <p class="artifact-meta">[Source activity] &middot; [Type: flowchart] &middot; [Skills shown]</p>
+            <h3>Artifact 1:  Municipal Smart Water Tariff Billing System</h3>
+            <p class="artifact-meta">Problem set 1 &middot; Flowchart and pseudocode &middot; Skills: selection with IF and ELSE IF, calculations, tracing</p>
             <figure>
-              <img src="assets/images/artifact-placeholder.svg" width="800" height="450" alt="[Describe the logic of your flowchart, e.g., start, decision, outcomes]">
-              <figcaption>Figure 1. [Caption for your flowchart image]</figcaption>
+              <img src="assets/images/img 1.png" width="800" height="450" alt="[Describe the logic of your flowchart, e.g., start, decision, outcomes]">
+              <figcaption>Smart billing sytem with a discount add for senior</figcaption>
             </figure>
-            <pre tabindex="0"><code>START
-  INPUT [value]
-  IF [value] &gt; [limit] THEN
-    DISPLAY &quot;[message A]&quot;
-  ELSE
-    DISPLAY &quot;[message B]&quot;
-  END IF
+            <pre tabindex="0"><code>BEGIN
+SET base_fee <- 120.00
+SET surcharge <- 35.00
+SET volumetric_charge <- 0.00
+
+PROMPT "Enter water consumption in cubic meters (m3): "
+INPUT consumption_m3
+PROMPT "Is account holder a registered senior citizen? (TRUE/FALSE): "
+INPUT is_senior
+
+IF consumption_m3 <= 10 THEN
+  SET volumetric_charge <- 0.00
+
+ELSE IF consumption_m3 <= 20 THEN
+  SET volumetric_charge <- (consumption_m3 - 10) * 18.50
+
+ELSE IF consumption_m3 <= 35 THEN
+  SET volumetric_charge <- (10 * 18.50) + ((consumption_m3 - 20) * 24.00)
+
+ELSE SET volumetric_charge <- (10 * 18.50) + (15 * 24.00) + ((consumption_m3 - 35) * 32.00)
+
+ENDIF
+  SET subtotal <- base_fee + volumetric_charge
+
+IF is_senior == TRUE THEN
+  SET discount_amount <- subtotal * 0.05
+
+ELSE
+  SET discount_amount <- 0.00
+
+ENDIF
+
+SET final_bill <- subtotal - discount_amount + surcharge
+DISPLAY "--- WATER BILL SUMMARY ---"
+DISPLAY "Base Connection Fee: PHP ", base_fee
+DISPLAY "Volumetric Charges: PHP ", volumetric_charge
+DISPLAY "Subtotal: PHP ", subtotal DISPLAY "Senior Discount: -PHP ", discount_amount
+DISPLAY "Surcharge Fee: +PHP ", surcharge DISPLAY "TOTAL AMOUNT DUE: PHP ",final_bill
+
 END</code></pre>
             <h4>What I did</h4>
-            <p>[Placeholder: one or two sentences about what you built or solved.]</p>
+            <p>A municipal water tariff billing system with auto discount for the elderly/seniors. Made a pseudocode, then after that created a flowchart.</p>
             <h4>What I learned</h4>
-            <p>[Placeholder: one SPECIFIC insight, not just "I learned a lot".]</p>
+            <p>Learned basic IF and ELSE IF statements, Calculations, and tracing.</p>
           </article>
           <article class="card hud">
-            <h3>[Artifact 2: Algorithm title]</h3>
-            <p class="artifact-meta">[Source activity] &middot; [Type: pseudocode] &middot; [Skills shown]</p>
+            <h3>Artifact 2: Bicol river flood monitoring</h3>
+            <p class="artifact-meta">Problem set 2 &middot; Flowchart and pseudocode &middot; Skills: Loops, counters, nested conditions
             <figure>
-              <img src="assets/images/artifact-placeholder.svg" width="800" height="450" alt="[Describe the logic your second image shows]">
-              <figcaption>Figure 2. [Caption]</figcaption>
+              <img src="assets/images/img 2.png" width="800" height="450" alt="[Describe the logic your second image shows]">
+              <figcaption>Flood monitioring system </figcaption>
             </figure>
-            <pre tabindex="0"><code>START
-  SET total = 0
-  FOR EACH [item] IN [list]
-    total = total + [item]
-  END FOR
-  DISPLAY total
+            <pre tabindex="0"><code>BEGIN
+SET sum_level <- 0.0
+SET critical_hours <- 0
+SET peak_level <- 0.0
+
+FOR t <- 1 TO 12 STEP 1 DO
+  PROMPT "Enter water level H (in meters) for hour ", t, ": "
+INPUT H
+
+  SET sum_level <- sum_level + H
+
+IF H > peak_level THEN
+  SET peak_level <- H
+ENDIF
+
+  IF H < 3.0 THEN
+    DISPLAY "Hour ", t, ": STATUS: NORMAL (Green Light)"
+
+  ELSE IF H < 5.0 THEN
+    DISPLAY "Hour ", t, ": STATUS: ALERT (Yellow Light) - Hourly rise rate logged"
+  ELSE IF H < 7.0 THEN
+    DISPLAY "Hour ", t, ": STATUS: PRE-EVACUATION (Orange Light) - Pulsed Warning
+
+Siren Active"
+  ELSE
+   DISPLAY "Hour ", t, ": STATUS: CRITICAL EVACUATION (Red Light) - Continuous
+Siren & SMS Sent"
+   SET critical_hours <- critical_hours + 1
+ENDIF
+
+ENDFOR
+
+SET avg_level <- sum_level / 12.0
+
+DISPLAY "--- 12-HOUR TELEMETRY SUMMARY REPORT ---"
+DISPLAY "Peak Water Level Recorded: ", peak_level, " m"
+DISPLAY "Average Water Level: ", avg_level, " m"
+DISPLAY "Total Hours in Critical Status: ", critical_hours, " hours"
+
 END</code></pre>
             <h4>What I did</h4>
-            <p>[Placeholder: one or two sentences about what you built or solved.]</p>
+            <p>Made a Flood monitoring system to know if the river water is rising or not to alert the civilians if ever needed to evacuate. Used loop, conditions, and counters to have the final out put.</p>
             <h4>What I learned</h4>
-            <p>[Placeholder: one SPECIFIC insight, not just "I learned a lot".]</p>
+            <p>I learned basic looping, how to use counters, and nested conditions for each posibility.</p>
           </article>
           </div>
         </section>
@@ -90,28 +155,28 @@ END</code></pre>
           <h2 id="systems-cli-title">Systems &amp; CLI</h2>
           <div class="artifact-grid">
           <article class="card hud">
-            <h3>[Artifact 3: Hardware / data representation / CLI]</h3>
-            <p class="artifact-meta">[Source activity] &middot; [Type] &middot; [Skills shown]</p>
+            <h3>Baon Tracker</h3>
+            <p class="artifact-meta">Coding activity &middot; Program &middot; CSV, Log activity, input</p>
             <figure>
-              <img src="assets/images/artifact-placeholder.svg" width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
-              <figcaption>Figure 3. [Caption]</figcaption>
+              <img src="assets/images/img 3.png" width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
+              <figcaption>Expences/baon tracker for students who want to track their money.</figcaption>
             </figure>
             <h4>What I did</h4>
-            <p>[Placeholder: one or two sentences about what you built or solved.]</p>
+            <p>Made a simple tracker for students who are stugging to keep track of their expenses. Simple program that will save you time and effort to know what things you buy the most. It can also help wth saving.</p>
             <h4>What I learned</h4>
-            <p>[Placeholder: one SPECIFIC insight, not just "I learned a lot".]</p>
+            <p>Learned to make functions to choices and logs.</p>
           </article>
           <article class="card hud">
-            <h3>[Artifact 4: Command-line work]</h3>
-            <p class="artifact-meta">[Source activity] &middot; [Type] &middot; [Skills shown]</p>
+            <h3>GYM Membership and renewal tracker</h3>
+            <p class="artifact-meta">Coding activity &middot; Program &middot; Input validation, CSV, functions, Activity logs
             <figure>
-              <img src="assets/images/artifact-placeholder.svg" width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
-              <figcaption>Figure 4. [Caption]</figcaption>
+              <img src="assets/images/img 4.png" width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
+              <figcaption>GYM renewal tracker for gym staff to track memberships of memebers.
             </figure>
             <h4>What I did</h4>
-            <p>[Placeholder: one or two sentences about what you built or solved.]</p>
+            <p>Made a simple membership tracking program for gyms. Added functions for easy use can be changed 24/7, all logs added to data log every change and add.</p>
             <h4>What I learned</h4>
-            <p>[Placeholder: one SPECIFIC insight, not just "I learned a lot".]</p>
+            <p>Learned how to do use CSV and imports.</p>
           </article>
           </div>
         </section>
@@ -119,28 +184,28 @@ END</code></pre>
           <h2 id="networking-security-title">Networking &amp; Security</h2>
           <div class="artifact-grid">
           <article class="card hud">
-            <h3>[Artifact 5: Networking]</h3>
-            <p class="artifact-meta">[Source activity] &middot; [Type] &middot; [Skills shown]</p>
+            <h3>How My Home Network Works</h3>
+            <p class="artifact-meta">Networking &middot; Network Diagram &middot; Basic Netwoking</p>
             <figure>
-              <img src="assets/images/artifact-placeholder.svg" width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
-              <figcaption>Figure 5. [Caption]</figcaption>
+              <img src="assets/images/img 5.png"  width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
+              <figcaption>A phone and a laptop join the router by Wi-Fi, and the router connects them to the internet.</figcaption>
             </figure>
             <h4>What I did</h4>
-            <p>[Placeholder: one or two sentences about what you built or solved.]</p>
+            <p>I drew a simple map of a home network. It shows a phone and a laptop joining the router by Wi-Fi, and the router linking them to the internet.</p>
             <h4>What I learned</h4>
-            <p>[Placeholder: one SPECIFIC insight, not just "I learned a lot".]</p>
+            <p>Every device gets its own IP address from the router, and the router is the one door between my home network and the internet.</p>
           </article>
           <article class="card hud">
-            <h3>[Artifact 6: Cybersecurity]</h3>
-            <p class="artifact-meta">[Source activity] &middot; [Type] &middot; [Skills shown]</p>
+            <h3>Two-Step Login Protection</h3>
+            <p class="artifact-meta">Cybersecurity &middot; Flow Diagram &middot; Basic Cybersecurity</p>
             <figure>
-              <img src="assets/images/artifact-placeholder.svg" width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
-              <figcaption>Figure 6. [Caption]</figcaption>
+              <img src="assets/images/img 6.png"  width="800" height="450" alt="[Describe what the screenshot or diagram shows]">
+              <figcaption>A login needs a strong password and a one-time code before access is granted.</figcaption>
             </figure>
             <h4>What I did</h4>
-            <p>[Placeholder: one or two sentences about what you built or solved.]</p>
+            <p>I made a flow diagram of a login that uses a strong password and a second check with a one-time code. I added a note about phishing, the trick used to steal passwords.</p>
             <h4>What I learned</h4>
-            <p>[Placeholder: one SPECIFIC insight, not just "I learned a lot".]</p>
+            <p>A password alone can be stolen by phishing, but a second step like a one-time code stops most attackers who only have the password.</p>
           </article>
           </div>
         </section>
